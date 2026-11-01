@@ -16,6 +16,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let portsViewModel = PortsViewModel(settings: AppSettings.shared)
     private let dockerViewModel = DockerViewModel(settings: AppSettings.shared)
     private let clipboardViewModel = ClipboardViewModel(settings: AppSettings.shared)
+    private let quotaViewModel = QuotaViewModel(settings: AppSettings.shared)
     private let gazeFocusViewModel = GazeFocusViewModel(settings: AppSettings.shared)
 
     private var cpuItem: ModuleStatusItemController<CPUMenuBarLabel>?
@@ -28,6 +29,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var dockerItem: ModuleStatusItemController<DockerMenuBarLabel>?
     private var clipboardItem: ModuleStatusItemController<ClipboardMenuBarLabel>?
     private var combinedItem: ModuleStatusItemController<CombinedSummaryLabel>?
+    private var quotaItem: ModuleStatusItemController<QuotaMenuBarLabel>?
     private var gazeFocusItem: ModuleStatusItemController<GazeFocusMenuBarLabel>?
     private var gazeFocusCalibration: GazeFocusCalibrationController?
 
@@ -167,6 +169,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // because Docker Desktop happens to be closed right now.
         settings.dockerEnabled ? dockerViewModel.startPolling() : dockerViewModel.stopPolling()
         settings.clipboardEnabled ? clipboardViewModel.startPolling() : clipboardViewModel.stopPolling()
+        settings.quotaEnabled ? quotaViewModel.start() : quotaViewModel.stop()
         // start()/stop() return immediately: camera and Vision work live on
         // the capture engine's own queues, never on this main-actor loop.
         settings.gazeFocusEnabled ? gazeFocusViewModel.start() : gazeFocusViewModel.stop()
@@ -186,6 +189,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             teardown(&portsItem)
             teardown(&dockerItem)
             teardown(&clipboardItem)
+            teardown(&quotaItem)
             teardown(&gazeFocusItem)
             return
         }
@@ -202,6 +206,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // one module whose menu bar presence isn't purely its own toggle.
         syncItem(enabled: settings.dockerEnabled && dockerViewModel.isRunning, existing: &dockerItem, make: makeDockerItem)
         syncItem(enabled: settings.clipboardEnabled, existing: &clipboardItem, make: makeClipboardItem)
+        syncItem(enabled: settings.quotaEnabled, existing: &quotaItem, make: makeQuotaItem)
         syncItem(enabled: settings.gazeFocusEnabled, existing: &gazeFocusItem, make: makeGazeFocusItem)
     }
 
@@ -277,6 +282,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         )
     }
 
+    private func makeQuotaItem() -> ModuleStatusItemController<QuotaMenuBarLabel> {
+        ModuleStatusItemController(
+            labelBuilder: { QuotaMenuBarLabel(viewModel: self.quotaViewModel) },
+            content: AnyView(QuotaCardView(viewModel: quotaViewModel).environment(settings)),
+            refreshInterval: { self.settings.quotaPollInterval }
+        )
+    }
+
     private func makeGazeFocusItem() -> ModuleStatusItemController<GazeFocusMenuBarLabel> {
         ModuleStatusItemController(
             labelBuilder: { GazeFocusMenuBarLabel(viewModel: self.gazeFocusViewModel) },
@@ -330,7 +343,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     batteryViewModel: batteryViewModel,
                     portsViewModel: portsViewModel,
                     dockerViewModel: dockerViewModel,
-                    clipboardViewModel: clipboardViewModel
+                    clipboardViewModel: clipboardViewModel,
+                    quotaViewModel: quotaViewModel
                 ).environment(settings)
             ),
             refreshInterval: { 3 }

@@ -6,7 +6,7 @@ import Testing
         let tabs = OverviewTab.enabledTabs(
             cpu: false, memory: true, disk: false, network: true,
             sensors: false, battery: true, ports: true,
-            docker: true, dockerRunning: true, clipboard: true
+            docker: true, dockerRunning: true, clipboard: true, quota: false
         )
         #expect(tabs == [.memory, .network, .battery, .ports, .docker, .clipboard])
     }
@@ -15,7 +15,7 @@ import Testing
         let tabs = OverviewTab.enabledTabs(
             cpu: false, memory: false, disk: false, network: false,
             sensors: false, battery: false, ports: false,
-            docker: false, dockerRunning: false, clipboard: false
+            docker: false, dockerRunning: false, clipboard: false, quota: false
         )
         #expect(tabs.isEmpty)
     }
@@ -24,7 +24,7 @@ import Testing
         let tabs = OverviewTab.enabledTabs(
             cpu: false, memory: false, disk: false, network: false,
             sensors: false, battery: false, ports: false,
-            docker: true, dockerRunning: false, clipboard: false
+            docker: true, dockerRunning: false, clipboard: false, quota: false
         )
         #expect(tabs.isEmpty)
     }
@@ -33,7 +33,7 @@ import Testing
         let tabs = OverviewTab.enabledTabs(
             cpu: false, memory: false, disk: false, network: false,
             sensors: false, battery: false, ports: false,
-            docker: true, dockerRunning: true, clipboard: false
+            docker: true, dockerRunning: true, clipboard: false, quota: false
         )
         #expect(tabs == [.docker])
     }

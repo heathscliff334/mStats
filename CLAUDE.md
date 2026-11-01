@@ -46,7 +46,7 @@ The app is split into a thin app target and a local Swift package that holds all
 
 ### Module pattern
 
-Every module (`Modules/CPU`, `Modules/Memory`, `Modules/Disk`, `Modules/Network`, `Modules/Sensors`, `Modules/Battery`, `Modules/Ports`, `Modules/Docker`, `Modules/Clipboard`) follows the same five-file shape:
+Every module (`Modules/CPU`, `Modules/Memory`, `Modules/Disk`, `Modules/Network`, `Modules/Sensors`, `Modules/Battery`, `Modules/Ports`, `Modules/Docker`, `Modules/Clipboard`, `Modules/Quota`) follows the same five-file shape:
 
 - `XProvider` — conforms to `SystemMetricProvider` (`Engine/SystemMetricProvider.swift`). Owns any stateful diffing (previous tick counts, previous byte counters) itself. `poll()` must never throw — an unavailable reading is represented as a case inside the snapshot so the UI degrades gracefully instead of the module going dark.
 - `XSnapshot` — a `Sendable` value type: the result of one poll.
@@ -69,6 +69,8 @@ A `reconcile()` loop runs on a 0.5s timer and is the single source of truth for 
 The menu bar shell is built on raw AppKit (`NSStatusItem` + `NSPopover`, via `ModuleStatusItemController` and `MenuBarPanelCoordinator`), not SwiftUI `MenuBarExtra` — `MenuBarExtra` has no way to close one module's popover when a different module's icon is clicked, so it can't guarantee only one dropdown is ever open at once. `mStatsApp`'s `Settings` scene is never shown; Preferences is opened via `AppDelegate.showPreferences()` from a status item's right-click menu.
 
 Clipboard History has a global ⌘⇧V shortcut registered via Carbon's `RegisterEventHotKey`, deliberately not `NSEvent.addGlobalMonitor` — Carbon hotkeys don't trigger the Input Monitoring/Accessibility permission prompt, which matters since the only feature that asks for system permissions is the opt-in Gaze Focus (below).
+
+`Modules/Quota` (AI Limits) currently reads only Codex, from `~/.codex/sessions/**/rollout-*.jsonl` (`payload.rate_limits`: 5-hour `primary`, weekly `secondary`, `used_percent`, epoch `resets_at`) — local files, no credentials, no network. Claude and Antigravity would need stored credentials plus undocumented endpoints, so they are deliberately not implemented; add them as further `ProviderQuota` entries in `QuotaProvider.poll()`.
 
 ### Gaze Focus (the exception to the module pattern)
 

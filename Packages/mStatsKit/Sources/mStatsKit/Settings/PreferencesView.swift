@@ -36,6 +36,13 @@ public struct PreferencesView: View {
                     .foregroundStyle(.secondary)
             }
 
+            Section("AI Limits") {
+                Toggle("Show AI usage limits", isOn: $settings.quotaEnabled)
+                Text("Reads Codex's local session logs (~/.codex/sessions) for its 5-hour and weekly limits. Nothing is sent anywhere. Claude and Antigravity aren't supported yet.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
             Section("Network") {
                 Toggle("Show public IP address", isOn: $settings.publicIPEnabled)
                 Text("Requires an outbound network request to a third-party IP-lookup service, on a low ~5 minute cadence separate from the live throughput graph.")

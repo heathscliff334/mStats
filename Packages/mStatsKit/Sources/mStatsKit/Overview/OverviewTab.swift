@@ -3,7 +3,7 @@ import Foundation
 /// One tab in the combined overview panel — mirrors the 7 modules in a
 /// fixed, stable order.
 public enum OverviewTab: String, CaseIterable, Identifiable, Sendable {
-    case cpu, memory, disk, network, sensors, battery, ports, docker, clipboard
+    case cpu, memory, disk, network, sensors, battery, ports, docker, clipboard, quota
 
     public var id: String { rawValue }
 
@@ -18,6 +18,7 @@ public enum OverviewTab: String, CaseIterable, Identifiable, Sendable {
         case .ports: return "Ports"
         case .docker: return "Docker"
         case .clipboard: return "Clipboard"
+        case .quota: return "AI Limits"
         }
     }
 
@@ -32,6 +33,7 @@ public enum OverviewTab: String, CaseIterable, Identifiable, Sendable {
         case .ports: return "point.3.connected.trianglepath.dotted"
         case .docker: return "shippingbox"
         case .clipboard: return "doc.on.clipboard"
+        case .quota: return "gauge"
         }
     }
 
@@ -49,7 +51,8 @@ public enum OverviewTab: String, CaseIterable, Identifiable, Sendable {
         ports: Bool,
         docker: Bool,
         dockerRunning: Bool,
-        clipboard: Bool
+        clipboard: Bool,
+        quota: Bool
     ) -> [OverviewTab] {
         var tabs: [OverviewTab] = []
         if cpu { tabs.append(.cpu) }
@@ -61,6 +64,7 @@ public enum OverviewTab: String, CaseIterable, Identifiable, Sendable {
         if ports { tabs.append(.ports) }
         if docker && dockerRunning { tabs.append(.docker) }
         if clipboard { tabs.append(.clipboard) }
+        if quota { tabs.append(.quota) }
         return tabs
     }
 

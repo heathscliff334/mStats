@@ -15,6 +15,7 @@ A native macOS menu bar system monitor, inspired by [iStat Menus](https://bjango
 - 🔌 **Ports** — listening TCP/UDP ports with process/PID, search by name or port, stop (SIGTERM) or force-kill (SIGKILL).
 - 🐳 **Docker** — running/stopped containers with live CPU & memory, start/stop/restart, auto-detects whether the daemon is running.
 - 📋 **Clipboard History** — recent copies with one-click copy-back, global `⌘⇧V` shortcut, and automatic skipping of password-manager/concealed items.
+- 📈 **AI Limits** — your Codex 5-hour and weekly usage as "% left" bars with reset times, read from Codex's local session logs (no login, nothing sent anywhere). Claude and Antigravity aren't supported yet.
 - 👀 **Gaze Focus** *(experimental, off by default)* — on a multi-display Mac, uses the camera to tell which display you're looking at and moves keyboard focus there after a short glance. Needs Camera and Accessibility access, asked for only when you switch it on; frames are analysed in memory and never stored or sent. Can be toggled from Preferences or any menu bar icon's right-click menu. Build with `./build.sh --sign` so macOS keeps the permissions across rebuilds.
 - 🧩 **Combined icon mode** — collapse every module into a single tabbed menu bar icon instead of one per module.
 

@@ -18,6 +18,7 @@ public struct CombinedOverviewView: View {
     private let portsViewModel: PortsViewModel
     private let dockerViewModel: DockerViewModel
     private let clipboardViewModel: ClipboardViewModel
+    private let quotaViewModel: QuotaViewModel
 
     public init(
         selection: OverviewSelection,
@@ -29,7 +30,8 @@ public struct CombinedOverviewView: View {
         batteryViewModel: BatteryViewModel,
         portsViewModel: PortsViewModel,
         dockerViewModel: DockerViewModel,
-        clipboardViewModel: ClipboardViewModel
+        clipboardViewModel: ClipboardViewModel,
+        quotaViewModel: QuotaViewModel
     ) {
         self.selection = selection
         self.cpuViewModel = cpuViewModel
@@ -41,6 +43,7 @@ public struct CombinedOverviewView: View {
         self.portsViewModel = portsViewModel
         self.dockerViewModel = dockerViewModel
         self.clipboardViewModel = clipboardViewModel
+        self.quotaViewModel = quotaViewModel
     }
 
     private var enabledTabs: [OverviewTab] {
@@ -54,7 +57,8 @@ public struct CombinedOverviewView: View {
             ports: settings.portsEnabled,
             docker: settings.dockerEnabled,
             dockerRunning: dockerViewModel.isRunning,
-            clipboard: settings.clipboardEnabled
+            clipboard: settings.clipboardEnabled,
+            quota: settings.quotaEnabled
         )
     }
 
@@ -76,6 +80,7 @@ public struct CombinedOverviewView: View {
             case .ports: PortsCardView(viewModel: portsViewModel)
             case .docker: DockerCardView(viewModel: dockerViewModel)
             case .clipboard: ClipboardCardView(viewModel: clipboardViewModel)
+            case .quota: QuotaCardView(viewModel: quotaViewModel)
             case nil:
                 CardView {
                     Text("No modules enabled")

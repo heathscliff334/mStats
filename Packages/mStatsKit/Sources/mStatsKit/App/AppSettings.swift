@@ -64,6 +64,11 @@ public final class AppSettings {
     /// session-only — see ClipboardViewModel), even with privacy exclusions.
     public var clipboardEnabled: Bool { didSet { defaults.set(clipboardEnabled, forKey: Key.clipboardEnabled) } }
 
+    /// Reads Codex's local session logs for its rate-limit usage. Nothing is
+    /// sent anywhere and no credentials are touched.
+    public var quotaEnabled: Bool { didSet { defaults.set(quotaEnabled, forKey: Key.quotaEnabled) } }
+    public var quotaPollInterval: Double { didSet { defaults.set(quotaPollInterval, forKey: Key.quotaPollInterval) } }
+
     /// Off by default, and the only feature that asks for system permissions
     /// (Camera + Accessibility), requested lazily when this is first switched
     /// on. While false nothing runs: no camera session, no Vision work.
@@ -141,6 +146,8 @@ public final class AppSettings {
         static let dockerEnabled = "dockerEnabled"
         static let clipboardEnabled = "clipboardEnabled"
         static let combinedIconEnabled = "combinedIconEnabled"
+        static let quotaEnabled = "quotaEnabled"
+        static let quotaPollInterval = "quotaPollInterval"
         static let gazeFocusEnabled = "gazeFocusEnabled"
         static let gazeFocusDwellMs = "gazeFocusDwellMs"
         static let gazeFocusTypingGuardMs = "gazeFocusTypingGuardMs"
@@ -183,6 +190,9 @@ public final class AppSettings {
         dockerEnabled = bool(Key.dockerEnabled, default: true)
         clipboardEnabled = bool(Key.clipboardEnabled, default: false)
         combinedIconEnabled = bool(Key.combinedIconEnabled, default: false)
+
+        quotaEnabled = bool(Key.quotaEnabled, default: true)
+        quotaPollInterval = double(Key.quotaPollInterval, default: 30.0)
 
         gazeFocusEnabled = bool(Key.gazeFocusEnabled, default: false)
         gazeFocusDwellMs = min(max(double(Key.gazeFocusDwellMs, default: 300), 100), 1500)
