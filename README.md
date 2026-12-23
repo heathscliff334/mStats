@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" width="128" alt="mStats logo"></p>
+
 # mStats
 
 A native macOS menu bar system monitor, inspired by [iStat Menus](https://bjango.com/mac/istatmenus/). Each enabled module gets its own live-updating menu bar icon; clicking it opens a dark, card-based dropdown with the full detail.
